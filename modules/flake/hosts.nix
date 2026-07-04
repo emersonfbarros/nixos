@@ -33,9 +33,6 @@ in
             nixpkgs = lib.mkOption {
               type = types.pathInStore;
             };
-            pkgs = lib.mkOption {
-              type = types.pkgs;
-            };
 
             # Contains the final package for this configuration
             package = lib.mkOption {
@@ -44,10 +41,6 @@ in
           };
           config = {
             nixpkgs = if config.unstable then inputs.nixpkgs else inputs.nixpkgs-stable;
-            pkgs = import config.nixpkgs {
-              inherit (config) system;
-              config.allowUnfree = true;
-            };
           };
         };
 
@@ -78,15 +71,12 @@ in
             hostname: hostConfig:
 
             hostConfig.nixpkgs.lib.nixosSystem {
-              inherit (hostConfig) system;
               modules = hostConfig.modules ++ [
                 {
-                  nixpkgs.pkgs = hostConfig.pkgs;
+                  nixpkgs.hostPlatform = hostConfig.system;
+                  nixpkgs.config.allowUnfree = true;
                 }
               ];
-              specialArgs = {
-                inherit inputs;
-              };
             };
         in
         lib.mapAttrs mkHost config.nixosHosts;

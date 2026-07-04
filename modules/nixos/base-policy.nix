@@ -4,5 +4,8 @@
       "nix-command"
       "flakes"
     ];
+    environment.sessionVariables = {
+      SUDOEDIT = "nvim";
+    };
   };
 }
