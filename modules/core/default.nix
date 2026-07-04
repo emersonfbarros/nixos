@@ -2,8 +2,6 @@
 {
   flake.modules.nixos.aggregated-core = {
     imports = [
-      # If we move nixos core modules here, we reference them.
-      # For now, we reference the existing ones to prevent breaking existing hosts.
       config.flake.modules.nixos.base-policy
       config.flake.modules.nixos.bootloader
       config.flake.modules.nixos.network

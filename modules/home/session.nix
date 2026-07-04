@@ -10,7 +10,6 @@
       OPENER = "xdg-open";
       PAGER = "bat --plain";
       READER = "zathura";
-      SUDOEDIT = "nvim";
       TERMINAL = "kitty";
       VIDEO = "mpv";
       VISUAL = "nvim";

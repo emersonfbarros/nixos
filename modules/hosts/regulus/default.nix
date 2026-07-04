@@ -8,8 +8,6 @@
     imports = [
       inputs.home-manager.nixosModules.home-manager
       inputs.stylix.nixosModules.stylix
-
-      # Aggregated buckets replacing explicit lists
       config.flake.modules.nixos.aggregated-core
       config.flake.modules.nixos.aggregated-desktop
       config.flake.modules.nixos.games
