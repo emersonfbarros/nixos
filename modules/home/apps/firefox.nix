@@ -202,7 +202,7 @@
               betterFoxUserJs = builtins.readFile (
                 builtins.fetchurl {
                   url = "https://raw.githubusercontent.com/yokoffing/Betterfox/main/user.js";
-                  sha256 = "sha256:0523w7ii5swxsc44n70d7gdz9x4gnxwp5zjrcamk77zzy0caz5b6";
+                  sha256 = "sha256:11q7yl8l10zybf43fvkvlaiqibviank7s47yqrsbfa881nz47sf9";
                 }
               );
             in
