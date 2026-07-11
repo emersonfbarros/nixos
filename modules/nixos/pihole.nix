@@ -10,12 +10,13 @@
           extraOptions = [
             "--network=pihole_macvlan"
             "--ip=192.168.0.53"
+            "--ip6=fd12:3456:7890::53"
             "--cap-add=SYS_TIME"
             "--cap-add=SYS_NICE"
           ];
           environment = {
             TZ = "America/Maceio";
-            FTLCONF_dns_upstreams = "1.1.1.1;8.8.8.8";
+            FTLCONF_dns_upstreams = "1.1.1.1;8.8.8.8;2606:4700:4700::1111;2001:4860:4860::8888";
             FTLCONF_dns_listeningMode = "ALL";
             FTLCONF_webserver_port = "80";
           };
@@ -37,7 +38,9 @@
         path = [ pkgs.podman ];
         script = ''
           if ! podman network exists pihole_macvlan; then
-            podman network create -d macvlan -o parent=enp2s0 --subnet=192.168.0.0/24 --gateway=192.168.0.1 pihole_macvlan
+            podman network create -d macvlan -o parent=enp2s0 \
+            --subnet=192.168.0.0/24 --gateway=192.168.0.1 \
+            --ipv6 --subnet=fd12:3456:7890::/64 pihole_macvlan
           fi
         '';
       };
