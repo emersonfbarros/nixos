@@ -1,6 +1,9 @@
 {
   flake.modules.nixos.pihole =
     { pkgs, ... }:
+    let
+      ipv6Prefix = "fd12:3456:7890::";
+    in
     {
       virtualisation.oci-containers = {
         backend = "podman";
@@ -10,7 +13,7 @@
           extraOptions = [
             "--network=pihole_macvlan"
             "--ip=192.168.0.53"
-            "--ip6=2001:db8::53"
+            "--ip6=${ipv6Prefix}53"
             "--cap-add=SYS_TIME"
             "--cap-add=SYS_NICE"
           ];
@@ -40,7 +43,7 @@
           if ! podman network exists pihole_macvlan; then
             podman network create -d macvlan -o parent=enp2s0 \
             --subnet=192.168.0.0/24 --gateway=192.168.0.1 \
-            --ipv6 --subnet=2001:db8::/64 pihole_macvlan
+            --ipv6 --subnet=${ipv6Prefix}/64 pihole_macvlan
           fi
         '';
       };
