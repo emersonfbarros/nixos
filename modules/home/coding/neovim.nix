@@ -11,23 +11,22 @@
       nvimConfigPath = "${config.home.homeDirectory}/Repos/personal/config.nvim";
     in
     {
-      # Ensure Neovim is installed
-      programs.neovim = {
-        enable = true;
-        defaultEditor = true;
-        viAlias = true;
-        vimAlias = true;
-        withNodeJs = true;
-        withPython3 = true;
+      home.packages = with pkgs; [
+        neovim
+        gcc
+        ripgrep
+        tree-sitter
+        nixd
+        nixfmt
+        fd
+        unzip
+        wl-clipboard
+      ];
 
-        # Essential dependencies for many plugins
-        extraPackages = with pkgs; [
-          gcc
-          ripgrep
-          fd
-          unzip
-          wl-clipboard
-        ];
+      home.sessionVariables.EDITOR = "nvim";
+      home.shellAliases = {
+        vi = "nvim";
+        vim = "nvim";
       };
 
       # Activation script to clone the repository if it doesn't exist
@@ -36,11 +35,14 @@
           echo "Cloning Neovim configuration..."
           # Create parent directory if it doesn't exist
           mkdir -p $(dirname "${nvimConfigPath}")
-          ${pkgs.git}/bin/git clone ${nvimConfigRepo} "${nvimConfigPath}"
+          GIT_CONFIG_GLOBAL=/dev/null ${pkgs.git}/bin/git clone ${nvimConfigRepo} "${nvimConfigPath}"
         fi
       '';
 
       # Symlink the external configuration
-      xdg.configFile."nvim".source = config.lib.file.mkOutOfStoreSymlink nvimConfigPath;
+      home.file.".config/nvim/" = {
+        source = config.lib.file.mkOutOfStoreSymlink nvimConfigPath;
+        recursive = true;
+      };
     };
 }

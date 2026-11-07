@@ -12,6 +12,7 @@
       config.flake.modules.nixos.aggregated-desktop
       config.flake.modules.nixos.games
       config.flake.modules.nixos.workstation
+      config.flake.modules.nixos.helium
     ];
 
     # Regulus specific hardware paths

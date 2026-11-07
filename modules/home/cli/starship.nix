@@ -54,78 +54,78 @@
           };
 
           git_branch = {
-            format = "\\ [](fg:209)[\\(](fg:173)[$branch](fg:139)";
+            format = ''''\ [](fg:209)[\(](fg:173)[$branch](fg:139)'';
           };
 
           git_status = {
             format = "$ahead_behind$all_status";
-            ahead = "\\ [↑$count](italic green)";
-            behind = "\\ [↓$count](italic red)";
-            diverged = "\\ ↕\${ahead_count}\${behind_count}";
-            conflicted = "\\ [~$count](italic bright-magenta)";
-            untracked = "\\ [?$count](italic bright-yellow)";
-            stashed = "\\ [≡$count](italic bright-black)";
-            modified = "\\ [!$count](italic fg:215)";
-            staged = "\\ [+$count](italic bright-cyan)";
-            renamed = "\\ [↪$count](italic bright-blue)";
-            deleted = "\\ [✕$count](italic red)";
+            ahead = ''''\ [↑$count](italic green)'';
+            behind = ''''\ [↓$count](italic red)'';
+            diverged = ''''\ ↕''${ahead_count}''${behind_count}'';
+            conflicted = ''''\ [~$count](italic bright-magenta)'';
+            untracked = ''''\ [?$count](italic bright-yellow)'';
+            stashed = ''''\ [≡$count](italic bright-black)'';
+            modified = ''''\ [!$count](italic fg:215)'';
+            staged = ''''\ [+$count](italic bright-cyan)'';
+            renamed = ''''\ [↪$count](italic bright-blue)'';
+            deleted = ''''\ [✕$count](italic red)'';
           };
 
-          "custom.gitparenthesis" = {
+          custom.gitparenthesis = {
             format = ''[\)](fg:173)'';
             require_repo = true;
             when = true;
           };
 
-          "custom.closebracket" = {
+          custom.closebracket = {
             format = ''[\]](fg:061)'';
             when = true;
           };
 
           git_state = {
-            format = "\\([$state( $progress_current/$progress_total)](fg:218)\\) ";
+            format = ''\([$state( $progress_current/$progress_total)](fg:218)\) '';
           };
 
           fill = {
-            symbol = "\\ ";
+            symbol = ''''\ '';
           };
 
           cmd_duration = {
             format = "[took $duration](yellow) ";
           };
 
-          golang = {
-            symbol = " ";
-            format = "([$symbol($version )](fg:#79D4FD))";
-          };
-
-          rust = {
-            symbol = " ";
-            format = "([$symbol($version )](fg:#F18B41))";
-          };
-
-          nodejs = {
-            symbol = " ";
-            format = "([$symbol($version )](fg:#6CC24A))";
-          };
-
-          lua = {
-            symbol = "󰢱 ";
-            format = "([$symbol($version )](fg:#010080))";
-          };
-
-          nix_shell = {
-            symbol = "󱄅 ";
-            format = ''[$symbol$state( \($name\))]($style) '';
-            style = "bold blue";
-            impure_msg = "impure";
-            pure_msg = "pure";
-          };
-
-          python = {
-            symbol = " ";
-            format = "([$symbol($version )](fg:#3C77A8))";
-          };
+          # golang = {
+          #   symbol = '' '';
+          #   format = ''([$symbol($version )](fg:#79D4FD))'';
+          # };
+          #
+          # rust = {
+          #   symbol = '' '';
+          #   format = ''([$symbol($version )](fg:#F18B41))'';
+          # };
+          #
+          # nodejs = {
+          #   symbol = '' '';
+          #   format = ''([$symbol($version )](fg:#6CC24A))'';
+          # };
+          #
+          # lua = {
+          #   symbol = ''󰢱 '';
+          #   format = ''([$symbol($version )](fg:#010080))'';
+          # };
+          #
+          # nix_shell = {
+          #   symbol = ''󱄅 '';
+          #   format = ''[$symbol$state( \($name\))]($style) '';
+          #   slyte = ''bold blue'';
+          #   impure_msg = ''impure'';
+          #   pure_msg = ''pure'';
+          # };
+          #
+          # python = {
+          #   symbol = '' '';
+          #   format = ''([$symbol($version )](fg:#3C77A8))'';
+          # };
         };
       };
     };

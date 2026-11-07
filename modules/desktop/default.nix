@@ -21,12 +21,15 @@
       sway
       waybar
       tofi
+      fuzzel
       mako
+      swaync
       swaylock
       gammastep
       xdg
       kitty
       alacritty
+      helium
       firefox
       mpv
       zathura

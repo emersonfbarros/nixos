@@ -7,8 +7,11 @@
 
       stylix = {
         enable = true;
-        # Using builtin scheme from base16-schemes
-        base16Scheme = "${pkgs.base16-schemes}/share/themes/kanagawa-dragon.yaml";
+        # Using remote scheme from rebelot/kanagawa.nvim
+        base16Scheme = "${pkgs.fetchurl {
+          url = "https://raw.githubusercontent.com/rebelot/kanagawa.nvim/master/extras/base16/kanagawa_dragon.yaml";
+          sha256 = "0zn2bw1ijijf2r8qfkf90rxjxz6nsinc3ckdymjvnchq338imwxd";
+        }}";
         image = pkgs.fetchurl {
           url = "https://gruvbox-wallpapers.pages.dev/wallpapers/minimalistic/gruv-understand.png";
           sha256 = "13hn21109vcwp55r18vwcccjqmslcmv5vqmw0vx75afnacjzq481";
