@@ -19,6 +19,7 @@
           menu = "${pkgs.tofi}/bin/tofi-drun --drun-launch=true";
           startup = [
             { command = "${pkgs.autotiling}/bin/autotiling"; }
+            { command = "swaync"; }
             { command = "${pkgs.networkmanagerapplet}/bin/nm-applet"; }
             {
               command = "${pkgs.wl-clipboard}/bin/wl-paste --type text --watch ${pkgs.cliphist}/bin/cliphist store";
@@ -87,8 +88,9 @@
             ];
 
           keybindings = lib.mkOptionDefault {
-            "${modifier}+b" = "exec ${pkgs.firefox}/bin/firefox";
+            "${modifier}+b" = "exec helium";
             "${modifier}+Shift+b" = "exec sway bar mode toggle";
+            "${modifier}+Shift+n" = "exec swaync-client -t -sw";
             "${modifier}+p" = "exec tofi-power";
             "${modifier}+y" = "exec yt";
             "${modifier}+u" = "exec tofi-web-search";
