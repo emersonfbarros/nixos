@@ -1,8 +1,9 @@
 {
   flake.modules.nixos.base-policy = {
     nix.settings.experimental-features = [
-      "nix-command"
       "flakes"
+      "nix-command"
+      "pipe-operators"
     ];
     environment.sessionVariables = {
       SUDOEDIT = "nvim";

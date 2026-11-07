@@ -1,6 +1,14 @@
 {
   description = "Emerson's Nix configurations";
 
+  nixConfig = {
+    extra-experimental-features = [
+      "flakes"
+      "nix-command"
+      "pipe-operators"
+    ];
+  };
+
   inputs = {
     disko = {
       url = "github:nix-community/disko";
@@ -43,6 +51,16 @@
         flake-parts.follows = "flake-parts";
         nixpkgs.follows = "nixpkgs";
       };
+    };
+
+    helium = {
+      url = "github:amaanq/helium-flake";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
+    ublock = {
+      url = "github:imputnet/uBlock";
+      flake = false;
     };
   };
 
