@@ -7,25 +7,25 @@
       enable = true;
       enableDefaultConfig = false;
 
-      matchBlocks = {
+      settings = {
         # Default configuration for all hosts
         "*" = {
-          addKeysToAgent = "yes";
-          compression = false;
-          controlMaster = "no";
-          controlPath = "~/.ssh/master-%r@%n:%p";
-          controlPersist = "no";
-          forwardAgent = false;
-          hashKnownHosts = false;
-          serverAliveCountMax = 3;
-          serverAliveInterval = 0;
-          userKnownHostsFile = "~/.ssh/known_hosts";
+          AddKeysToAgent = "yes";
+          Compression = false;
+          ControlMaster = "no";
+          ControlPath = "~/.ssh/master-%r@%n:%p";
+          ControlPersist = "no";
+          ForwardAgent = false;
+          HashKnownHosts = false;
+          ServerAliveCountMax = 3;
+          ServerAliveInterval = 0;
+          UserKnownHostsFile = "~/.ssh/known_hosts";
         };
 
         # GitHub-specific configuration
         "github.com" = {
-          user = "git";
-          identityFile = "~/.ssh/id_ed25519";
+          User = "git";
+          IdentityFile = "~/.ssh/id_ed25519";
         };
       };
     };

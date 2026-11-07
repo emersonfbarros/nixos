@@ -7,6 +7,11 @@
 
       stylix = {
         enable = true;
+        overlays.enable = false;
+        targets = {
+          rofi.enable = false;
+          opencode.enable = false;
+        };
         # Using remote scheme from rebelot/kanagawa.nvim
         base16Scheme = "${pkgs.fetchurl {
           url = "https://raw.githubusercontent.com/rebelot/kanagawa.nvim/master/extras/base16/kanagawa_dragon.yaml";

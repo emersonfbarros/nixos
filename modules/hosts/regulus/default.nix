@@ -7,7 +7,6 @@
   flake.modules.nixos.host_regulus = {
     imports = [
       inputs.home-manager.nixosModules.home-manager
-      inputs.stylix.nixosModules.stylix
       config.flake.modules.nixos.aggregated-core
       config.flake.modules.nixos.aggregated-desktop
       config.flake.modules.nixos.games

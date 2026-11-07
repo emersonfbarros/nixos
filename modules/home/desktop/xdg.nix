@@ -48,6 +48,7 @@
         userDirs = {
           enable = true;
           createDirectories = true;
+          setSessionVariables = true;
           music = "${config.home.homeDirectory}/Media/Music";
           videos = "${config.home.homeDirectory}/Media/Videos";
           pictures = "${config.home.homeDirectory}/Media/Pictures";
@@ -57,11 +58,11 @@
           desktop = null;
           publicShare = null;
           extraConfig = {
-            XDG_ORG_DIR = "${config.home.homeDirectory}/Org";
-            XDG_REPOSITORIES_DIR = "${config.home.homeDirectory}/Repos";
-            XDG_PODCAST_DIR = "${config.home.homeDirectory}/Media/Podcasts";
-            XDG_BOOK_DIR = "${config.home.homeDirectory}/Media/Books";
-            XDG_ARCHIVE_DIR = "${config.home.homeDirectory}/Archive";
+            ORG = "${config.home.homeDirectory}/Org";
+            REPOSITORIES = "${config.home.homeDirectory}/Repos";
+            PODCAST = "${config.home.homeDirectory}/Media/Podcasts";
+            BOOK = "${config.home.homeDirectory}/Media/Books";
+            ARCHIVE = "${config.home.homeDirectory}/Archive";
           };
         };
       };

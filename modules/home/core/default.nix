@@ -9,7 +9,7 @@
     {
       home = {
         username = lib.mkDefault "emerson";
-        homeDirectory = "/${if pkgs.stdenv.isLinux then "home" else "Users"}/${config.home.username}";
+        homeDirectory = "/${if pkgs.stdenv.hostPlatform.isLinux then "home" else "Users"}/${config.home.username}";
         stateVersion = "25.11";
       };
 

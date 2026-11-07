@@ -7,10 +7,12 @@
     {
       programs.firefox = {
         enable = true;
+        configPath = ".mozilla/firefox";
 
         profiles.${user} = {
           isDefault = true;
 
+          containersForce = true;
           containers = {
             Personal = {
               id = 1;
@@ -30,6 +32,7 @@
           };
 
           search = {
+            force = true;
             default = "ddg";
             privateDefault = "google";
             order = [
