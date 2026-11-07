@@ -1,7 +1,7 @@
 {
   flake.modules.homeManager.session = {
     home.sessionVariables = {
-      BROWSER = "firefox";
+      BROWSER = "helium";
       COLORTERM = "truecolor";
       EDITOR = "nvim";
       IMAGE = "swayimg";

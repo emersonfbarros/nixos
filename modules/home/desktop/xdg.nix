@@ -28,11 +28,11 @@
           enable = true;
 
           defaultApplications = {
-            "x-scheme-handler/http" = "firefox.desktop";
-            "x-scheme-handler/https" = "firefox.desktop";
-            "text/html" = "firefox.desktop";
-            "x-scheme-handler/mailto" = "firefox.desktop";
-            "x-scheme-handler/webcal" = "firefox.desktop";
+            "x-scheme-handler/http" = "helium.desktop";
+            "x-scheme-handler/https" = "helium.desktop";
+            "text/html" = "helium.desktop";
+            "x-scheme-handler/mailto" = "helium.desktop";
+            "x-scheme-handler/webcal" = "helium.desktop";
             "image/png" = "swayimg.desktop";
             "image/jpeg" = "swayimg.desktop";
             "image/gif" = "swayimg.desktop";
