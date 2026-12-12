@@ -4,7 +4,6 @@
   flake.modules.nixos.games =
     {
       config,
-      lib,
       pkgs,
       ...
     }:
@@ -13,11 +12,11 @@
 
       services.xserver.videoDrivers = [ "nvidia" ];
 
-      # Optimus PRIME setup
+      # Optimus PRIME setup (proprietary module kept for Turing RTD3 support)
       hardware.nvidia = {
         modesetting.enable = true;
-        powerManagement.enable = false;
-        powerManagement.finegrained = false;
+        powerManagement.enable = true;
+        powerManagement.finegrained = true;
         open = false;
         nvidiaSettings = true;
         package = config.boot.kernelPackages.nvidiaPackages.stable;
@@ -29,22 +28,9 @@
           };
 
           # integrated
-          intelBusId = "PCI:00:02:0";
+          intelBusId = "PCI:0:2:0";
           # dedicated
-          nvidiaBusId = "PCI:00:01:0";
-        };
-      };
-
-      # Gaming specialisation - sync mode for better performance
-      specialisation = {
-        gaming-time.configuration = {
-          hardware.nvidia = {
-            prime.sync.enable = lib.mkForce true;
-            prime.offload = {
-              enable = lib.mkForce false;
-              enableOffloadCmd = lib.mkForce false;
-            };
-          };
+          nvidiaBusId = "PCI:1:0:0";
         };
       };
 
