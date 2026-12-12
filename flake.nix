@@ -62,6 +62,11 @@
       url = "github:imputnet/uBlock";
       flake = false;
     };
+
+    tui-use = {
+      url = "github:onesuper/tui-use";
+      flake = false;
+    };
   };
 
   outputs = inputs: inputs.flake-parts.lib.mkFlake { inherit inputs; } (inputs.import-tree ./modules);

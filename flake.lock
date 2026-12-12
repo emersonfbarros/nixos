@@ -324,6 +324,7 @@
         "nixpkgs-stable": "nixpkgs-stable",
         "stylix": "stylix",
         "treefmt-nix": "treefmt-nix",
+        "tui-use": "tui-use",
         "ublock": "ublock"
       }
     },
@@ -459,6 +460,22 @@
       "original": {
         "owner": "numtide",
         "repo": "treefmt-nix",
+        "type": "github"
+      }
+    },
+    "tui-use": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1775914708,
+        "narHash": "sha256-cGkPR0Juw67WkjJNxt/URbioRy66lkeQhUWru7GrljM=",
+        "owner": "onesuper",
+        "repo": "tui-use",
+        "rev": "0170481831ca57974d3c7da306c654a815e57efa",
+        "type": "github"
+      },
+      "original": {
+        "owner": "onesuper",
+        "repo": "tui-use",
         "type": "github"
       }
     },

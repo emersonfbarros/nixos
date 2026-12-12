@@ -28,6 +28,7 @@
         imports = [
           config.flake.modules.homeManager.aggregated-core
           config.flake.modules.homeManager.aggregated-desktop
+          config.flake.modules.homeManager.tui-use
         ];
       };
     };
