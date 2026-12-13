@@ -2,7 +2,7 @@
   flake.modules.homeManager.tofi =
     { config, ... }:
     let
-      inherit (config.lib.stylix) colors;
+      colors = config.lib.stylix.colors.withHashtag;
     in
     {
       programs.tofi = {
@@ -28,16 +28,16 @@
           prompt-text = ''" Run  "'';
           fuzzy-match = true;
 
-          background-color = "#${colors.base00}";
-          text-color = "#${colors.base05}";
+          background-color = "${colors.base00}";
+          text-color = "${colors.base05}";
 
-          prompt-background = "#${colors.base02}";
+          prompt-background = "${colors.base02}";
           prompt-background-padding = "1, 5, 1, 5";
-          prompt-color = "#${colors.base05}";
+          prompt-color = "${colors.base05}";
 
-          selection-background = "#${colors.base02}";
+          selection-background = "${colors.base02}";
           selection-background-padding = "1, 5, 1, 5";
-          selection-color = "#${colors.base05}";
+          selection-color = "${colors.base05}";
         };
       };
 

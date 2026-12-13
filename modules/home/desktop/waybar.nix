@@ -2,7 +2,7 @@
   flake.modules.homeManager.waybar =
     { pkgs, config, ... }:
     let
-      inherit (config.lib.stylix) colors;
+      colors = config.lib.stylix.colors.withHashtag;
     in
     {
       programs.waybar = {
@@ -121,11 +121,11 @@
                 "weeks-pos" = "right";
                 "on-scroll" = 1;
                 "format" = {
-                  "months" = "<span color='#${colors.base05}'><b>{}</b></span>";
-                  "days" = "<span color='#${colors.base03}'><b>{}</b></span>";
-                  "weeks" = "<span color='#${colors.base0F}'><b>W{}</b></span>";
-                  "weekdays" = "<span color='#${colors.base0A}'><b>{}</b></span>";
-                  "today" = "<span color='#${colors.base08}'><b><u>{}</u></b></span>";
+                  "months" = "<span color='${colors.base05}'><b>{}</b></span>";
+                  "days" = "<span color='${colors.base03}'><b>{}</b></span>";
+                  "weeks" = "<span color='${colors.base0F}'><b>W{}</b></span>";
+                  "weekdays" = "<span color='${colors.base0A}'><b>{}</b></span>";
+                  "today" = "<span color='${colors.base08}'><b><u>{}</u></b></span>";
                 };
               };
               "actions" = {
@@ -211,48 +211,48 @@
           }
 
           window#waybar {
-            background-color: #${colors.base02};
-            color: #${colors.base05};
+            background-color: ${colors.base02};
+            color: ${colors.base05};
           }
 
           .modules-left {
-            background-color: #${colors.base00};
+            background-color: ${colors.base00};
             padding: 0px 0px 0px 0px;
           }
 
           .modules-right {
-            background-color: #${colors.base00};
+            background-color: ${colors.base00};
             padding: 0px 5px 0px 0px;
           }
 
           #custom-scratch {
-            background-color: #${colors.base00};
-            color: #${colors.base03};
+            background-color: ${colors.base00};
+            color: ${colors.base03};
             padding: 0px 9px 0px 9px;
           }
 
           #workspaces button {
             padding: 0px 10px 0px 10px;
             min-width: 1px;
-            color: #${colors.base05};
+            color: ${colors.base05};
           }
 
           #workspaces button.focused {
             padding: 0px 10px 0px 10px;
-            background-color: #${colors.base02};
+            background-color: ${colors.base02};
             border-radius: 0px;
           }
 
           #mode {
-            background-color: #${colors.base08};
-            color: #${colors.base05};
+            background-color: ${colors.base08};
+            color: ${colors.base05};
             padding: 0px 5px 0px 5px;
-            border: 1px solid #${colors.base00};
+            border: 1px solid ${colors.base00};
           }
 
           #window {
-            color: #${colors.base05};
-            background-color: #${colors.base02};
+            color: ${colors.base05};
+            background-color: ${colors.base02};
             padding: 0px 10px 0px 10px;
           }
 
@@ -262,7 +262,7 @@
           }
 
           window#waybar.empty {
-            background-color: #${colors.base00};
+            background-color: ${colors.base00};
           }
 
           #language,
