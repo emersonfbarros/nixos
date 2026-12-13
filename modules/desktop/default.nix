@@ -25,6 +25,7 @@
       mako
       swaync
       swaylock
+      keyring
       gammastep
       xdg
       kitty
