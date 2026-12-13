@@ -22,11 +22,16 @@
           }
           {
             name = "rebuild";
-            help = "Rebuild and switch to a NixOS configuration";
+            help = "Rebuild and switch system configuration";
             command = ''
-              hostname=''${1:-$(hostname)}
-              echo "=> Rebuilding system '$hostname'"
-              sudo nixos-rebuild switch --flake .#$hostname
+              if [ "$(uname -s)" = "Darwin" ]; then
+                echo "=> Rebuilding macOS configuration via ~/.config/nix-work#pro"
+                nh darwin switch --update-input nixos "$HOME/.config/nix-work#pro"
+              else
+                hostname=''${1:-$(hostname)}
+                echo "=> Rebuilding NixOS system '$hostname'"
+                nh os switch ".#$hostname"
+              fi
             '';
           }
           {
