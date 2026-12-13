@@ -18,6 +18,9 @@
 
         # System monitoring
         btop
+
+        # Nix helper
+        nh
       ];
 
       # Basic neovim for editing on all hosts
@@ -29,8 +32,20 @@
       };
 
       # System-wide aliases available to all shells (bash, zsh) on all hosts
-      environment.shellAliases = {
-        rebuild = ''sudo nixos-rebuild switch --flake "$HOME/.dotfiles#${config.networking.hostName}"'';
-      };
+      environment.shellAliases =
+        let
+          flakeRef = ''"$HOME/.dotfiles#${config.networking.hostName}"'';
+        in
+        {
+          rebuild = "nh os switch ${flakeRef}";
+          rebuild-test = "nh os test ${flakeRef}";
+          rebuild-boot = "nh os boot ${flakeRef}";
+          rebuild-dry = "nh os switch --dry ${flakeRef}";
+          rebuild-update = "nh os switch --update ${flakeRef}";
+          nix-gc = "nh clean all --keep 5 --keep-since 7d";
+          nix-gens = "nh os info";
+          nix-rollback = "nh os rollback";
+          nix-search = "nh search";
+        };
     };
 }
