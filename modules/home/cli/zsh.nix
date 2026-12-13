@@ -7,6 +7,13 @@
       ...
     }:
     {
+      home.packages = [ pkgs.deja ];
+
+      home.sessionPath = [
+        "$HOME/.npm-global/bin"
+        "$HOME/.local/bin"
+      ];
+
       programs.zsh = {
         enable = true;
 
@@ -45,8 +52,6 @@
             # Load colors
             autoload -Uz colors && colors
 
-            bindkey -s '^x' '^usource $HOME/.zshrc\n'
-            bindkey "^R" history-incremental-search-backward
             bindkey '^H' backward-kill-word # Ctrl + Backspace to delete a whole word.
             bindkey "^?" backward-delete-char
           '')
@@ -55,19 +60,12 @@
             unsetopt BEEP
 
             # Additional history options
-            setopt BANG_HIST
             setopt HIST_REDUCE_BLANKS
             setopt HIST_VERIFY
-
-            autoload -U up-line-or-beginning-search
-            autoload -U down-line-or-beginning-search
-            zle -N up-line-or-beginning-search
-            zle -N down-line-or-beginning-search
 
             # Other options
             setopt AUTO_CD
             setopt GLOB_DOTS
-            setopt NOMATCH
             setopt MENU_COMPLETE
             setopt EXTENDED_GLOB
             setopt INTERACTIVE_COMMENTS
@@ -106,18 +104,19 @@
             zle -N zle-line-init
 
             # Precmd for newline before prompt
-            precmd() {
+            autoload -Uz add-zsh-hook
+            _newline_before_prompt() {
               if [ -z "$NEW_LINE_BEFORE_PROMPT" ]; then
                   NEW_LINE_BEFORE_PROMPT=1
               elif [ "$NEW_LINE_BEFORE_PROMPT" -eq 1 ]; then
                   echo ""
               fi
             }
+            add-zsh-hook precmd _newline_before_prompt
 
             # Editing commands inside neovim
             bindkey -v # Enable vi keybings
             export KEYTIMEOUT=1
-            export VI_MODE_SET_CURSOR=true
 
             autoload -Uz edit-command-line
             zle -N edit-command-line
@@ -144,8 +143,13 @@
             zle -N vi-yank-clipboard
             bindkey -M vicmd 'y' vi-yank-clipboard
 
-            export PATH="$HOME/.local/bin:$PATH"
-            export PATH="$HOME/.npm-global/bin:$PATH"
+            # Deja predictive autosuggestions
+            export DEJA_CYCLE_KEY='^N'
+            if [[ -r "''${XDG_DATA_HOME:-$HOME/.local/share}/deja/init.zsh" ]]; then
+              source "''${XDG_DATA_HOME:-$HOME/.local/share}/deja/init.zsh"
+            else
+              eval "$(${pkgs.deja}/bin/deja init zsh)"
+            fi
           '')
         ];
 
@@ -157,7 +161,6 @@
           zstyle ':fzf-tab:complete:cd:*' fzf-preview 'eza -1 --color=always $realpath'
           zmodload zsh/complist
           _comp_options+=(globdots) # Include hidden files.
-          zle_highlight=('paste:none')
           for dump in "''${ZDOTDIR:-$HOME}/.zcompdump"(N.mh+24); do
             compinit
           done
@@ -165,7 +168,6 @@
         '';
 
         # Plugins
-        autosuggestion.enable = true;
         syntaxHighlighting.enable = true;
         plugins = [
           {
