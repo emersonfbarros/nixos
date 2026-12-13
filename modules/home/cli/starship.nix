@@ -9,6 +9,8 @@
         enable = true;
         enableZshIntegration = true;
 
+        validateFiles.config = true;
+
         settings = {
           add_newline = false;
 
@@ -27,6 +29,7 @@
             "$nodejs"
             "$lua"
             "$python"
+            "$nix_shell"
             "$cmd_duration"
             "$line_break"
             "$character"
@@ -96,38 +99,46 @@
             format = "[took $duration](${colors.base0A}) ";
           };
 
-          # golang = {
-          #   symbol = '' '';
-          #   format = ''([$symbol($version )](fg:#79D4FD))'';
-          # };
-          #
-          # rust = {
-          #   symbol = '' '';
-          #   format = ''([$symbol($version )](fg:#F18B41))'';
-          # };
-          #
-          # nodejs = {
-          #   symbol = '' '';
-          #   format = ''([$symbol($version )](fg:#6CC24A))'';
-          # };
-          #
-          # lua = {
-          #   symbol = ''󰢱 '';
-          #   format = ''([$symbol($version )](fg:#010080))'';
-          # };
-          #
-          # nix_shell = {
-          #   symbol = ''󱄅 '';
-          #   format = ''[$symbol$state( \($name\))]($style) '';
-          #   slyte = ''bold blue'';
-          #   impure_msg = ''impure'';
-          #   pure_msg = ''pure'';
-          # };
-          #
-          # python = {
-          #   symbol = '' '';
-          #   format = ''([$symbol($version )](fg:#3C77A8))'';
-          # };
+          # Language/toolchain modules. Colors are resolved from the stylix
+          # scheme at eval time (see `colors` above), not hardcoded hex values.
+
+          golang = {
+            symbol = " ";
+            style = "fg:${colors.base04}";
+            format = "[$symbol($version )]($style)";
+          };
+
+          rust = {
+            symbol = " ";
+            style = "fg:${colors.base09}";
+            format = "[$symbol($version )]($style)";
+          };
+
+          nodejs = {
+            symbol = " ";
+            style = "fg:${colors.base0B}";
+            format = "[$symbol($version )]($style)";
+          };
+
+          lua = {
+            symbol = "󰢱 ";
+            style = "fg:${colors.base06}";
+            format = "[$symbol($version )]($style)";
+          };
+
+          python = {
+            symbol = " ";
+            style = "fg:${colors.base0A}";
+            format = "[$symbol($version )]($style)";
+          };
+
+          nix_shell = {
+            symbol = "󱄅 ";
+            style = "fg:${colors.base0C}";
+            format = ''[$symbol$state( \($name\)) ]($style)'';
+            pure_msg = "pure";
+            impure_msg = "impure";
+          };
         };
       };
     };
