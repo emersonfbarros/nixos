@@ -18,7 +18,11 @@
           opener = {
             open = [
               {
-                run = ''${lib.getExe' pkgs.xdg-utils "xdg-open"} "$@"'';
+                run =
+                  if pkgs.stdenv.hostPlatform.isDarwin then
+                    ''open "$@"''
+                  else
+                    ''${lib.getExe' pkgs.xdg-utils "xdg-open"} "$@"'';
                 desc = "Open";
               }
             ];

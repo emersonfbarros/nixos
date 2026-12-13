@@ -3,6 +3,7 @@
     { pkgs, config, ... }:
     {
       home.packages = with pkgs; [
+        bun
         nodejs
         python3
       ];

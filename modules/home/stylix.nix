@@ -1,7 +1,7 @@
 { inputs, ... }:
 {
   flake.modules.homeManager.stylix =
-    { pkgs, ... }:
+    { lib, pkgs, ... }:
     {
       imports = [ inputs.stylix.homeModules.stylix ];
 
@@ -12,11 +12,8 @@
           rofi.enable = false;
           opencode.enable = false;
         };
-        # Using remote scheme from rebelot/kanagawa.nvim
-        base16Scheme = "${pkgs.fetchurl {
-          url = "https://raw.githubusercontent.com/rebelot/kanagawa.nvim/master/extras/base16/kanagawa_dragon.yaml";
-          sha256 = "0zn2bw1ijijf2r8qfkf90rxjxz6nsinc3ckdymjvnchq338imwxd";
-        }}";
+        # Vendored from rebelot/kanagawa.nvim to avoid cross-platform IFD
+        base16Scheme = ./kanagawa-dragon.yaml;
         image = pkgs.fetchurl {
           url = "https://gruvbox-wallpapers.pages.dev/wallpapers/minimalistic/gruv-understand.png";
           sha256 = "13hn21109vcwp55r18vwcccjqmslcmv5vqmw0vx75afnacjzq481";
@@ -45,7 +42,7 @@
         polarity = "dark";
       };
 
-      gtk.iconTheme = {
+      gtk.iconTheme = lib.mkIf pkgs.stdenv.hostPlatform.isLinux {
         name = "Adwaita";
         package = pkgs.adwaita-icon-theme;
       };

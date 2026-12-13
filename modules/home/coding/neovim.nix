@@ -11,17 +11,21 @@
       nvimConfigPath = "${config.home.homeDirectory}/Repos/personal/config.nvim";
     in
     {
-      home.packages = with pkgs; [
-        neovim
-        gcc
-        ripgrep
-        tree-sitter
-        nixd
-        nixfmt
-        fd
-        unzip
-        wl-clipboard
-      ];
+      home.packages =
+        with pkgs;
+        [
+          neovim
+          ripgrep
+          tree-sitter
+          nixd
+          nixfmt
+          fd
+          unzip
+        ]
+        ++ lib.optionals pkgs.stdenv.hostPlatform.isLinux [
+          pkgs.gcc
+          pkgs.wl-clipboard
+        ];
 
       home.sessionVariables.EDITOR = "nvim";
       home.shellAliases = {

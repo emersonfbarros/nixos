@@ -8,7 +8,7 @@
     ];
   };
 
-  flake.modules.homeManager.aggregated-desktop = {
+  flake.modules.homeManager.aggregated-desktop-common = {
     imports = with config.flake.modules.homeManager; [
       stylix
       cli-tools
@@ -18,6 +18,27 @@
       gpg
       ssh
       tmux-full
+      kitty
+      yazi
+      obsidian
+      htop
+      extract
+      kitab
+      kiwindow
+      selectfile
+      v
+      zt
+      langs
+      neovim-config
+      mdr
+      pi
+      antigravity
+    ];
+  };
+
+  flake.modules.homeManager.aggregated-desktop = {
+    imports = with config.flake.modules.homeManager; [
+      aggregated-desktop-common
       sway
       waybar
       tofi
@@ -28,32 +49,31 @@
       keyring
       gammastep
       xdg
-      kitty
       alacritty
       helium
       firefox
       mpv
       zathura
-      yazi
-      obsidian
       vscode
-      htop
       utils
       chmic
       chrb
       chspk
-      extract
-      kitab
-      kiwindow
-      selectfile
       tofi-power
       tofi-web-search
-      v
       yt
-      zt
       build
-      langs
-      neovim-config
+    ];
+  };
+
+  flake.modules.homeManager.aggregated-darwin-desktop = {
+    imports = with config.flake.modules.homeManager; [
+      aggregated-desktop-common
+      aerospace
+      colima
+      ghostty
+      maccy
+      syncthing
     ];
   };
 }
