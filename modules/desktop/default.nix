@@ -37,7 +37,6 @@
       obsidian
       vscode
       htop
-      nh
       utils
       chmic
       chrb
