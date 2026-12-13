@@ -1,6 +1,9 @@
 {
   flake.modules.homeManager.starship =
-    { lib, ... }:
+    { config, lib, ... }:
+    let
+      colors = config.lib.stylix.colors.withHashtag;
+    in
     {
       programs.starship = {
         enable = true;
@@ -31,67 +34,66 @@
 
           username = {
             show_always = true;
-            format = ''[\[](fg:061)$user[@](red)'';
+            format = ''[\[](fg:${colors.base02})$user[@](${colors.base08})'';
           };
 
           hostname = {
             format = "$hostname ";
             ssh_only = false;
-            disabled = false;
           };
 
           directory = {
-            format = "[($path)](blue)";
+            format = "[($path)](${colors.base0D})";
             truncation_length = 3;
             truncation_symbol = "…/";
           };
 
           character = {
             format = "$symbol ";
-            success_symbol = "[❯](green)";
-            error_symbol = "[❯](red)";
-            vimcmd_symbol = "[❮](fg:035)";
+            success_symbol = "[❯](${colors.base0B})";
+            error_symbol = "[❯](${colors.base08})";
+            vimcmd_symbol = "[❮](fg:${colors.base0C})";
           };
 
           git_branch = {
-            format = ''''\ [](fg:209)[\(](fg:173)[$branch](fg:139)'';
+            format = " [](fg:${colors.base09})[\\(](fg:${colors.base08})[$branch](fg:${colors.base0E})";
           };
 
           git_status = {
             format = "$ahead_behind$all_status";
-            ahead = ''''\ [↑$count](italic green)'';
-            behind = ''''\ [↓$count](italic red)'';
-            diverged = ''''\ ↕''${ahead_count}''${behind_count}'';
-            conflicted = ''''\ [~$count](italic bright-magenta)'';
-            untracked = ''''\ [?$count](italic bright-yellow)'';
-            stashed = ''''\ [≡$count](italic bright-black)'';
-            modified = ''''\ [!$count](italic fg:215)'';
-            staged = ''''\ [+$count](italic bright-cyan)'';
-            renamed = ''''\ [↪$count](italic bright-blue)'';
-            deleted = ''''\ [✕$count](italic red)'';
+            ahead = " [↑$count](italic ${colors.base0B})";
+            behind = " [↓$count](italic ${colors.base08})";
+            diverged = " ↕\${ahead_count}\${behind_count}";
+            conflicted = " [~$count](italic ${colors.base0E})";
+            untracked = " [?$count](italic ${colors.base0A})";
+            stashed = " [≡$count](italic ${colors.base03})";
+            modified = " [!$count](italic fg:${colors.base0A})";
+            staged = " [+$count](italic ${colors.base0C})";
+            renamed = " [↪$count](italic ${colors.base0D})";
+            deleted = " [✕$count](italic ${colors.base08})";
           };
 
           custom.gitparenthesis = {
-            format = ''[\)](fg:173)'';
+            format = ''[\)](fg:${colors.base08})'';
             require_repo = true;
             when = true;
           };
 
           custom.closebracket = {
-            format = ''[\]](fg:061)'';
+            format = ''[\]](fg:${colors.base02})'';
             when = true;
           };
 
           git_state = {
-            format = ''\([$state( $progress_current/$progress_total)](fg:218)\) '';
+            format = ''\([$state( $progress_current/$progress_total)](fg:${colors.base06})\) '';
           };
 
           fill = {
-            symbol = ''''\ '';
+            symbol = " ";
           };
 
           cmd_duration = {
-            format = "[took $duration](yellow) ";
+            format = "[took $duration](${colors.base0A}) ";
           };
 
           # golang = {
