@@ -38,11 +38,11 @@ in
         };
 
         # Keep everyday `rebuild` fast; updates happen explicitly via `rebuild-update`.
-        # Destructive cleanup stays disabled until post-audit removals are verified.
+        # Uninstall any undeclared Homebrew formulae/casks on activation.
         onActivation = {
           autoUpdate = false;
           upgrade = false;
-          cleanup = "none";
+          cleanup = "uninstall";
         };
       };
     };
