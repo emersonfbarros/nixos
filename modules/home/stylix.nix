@@ -12,8 +12,11 @@
           rofi.enable = false;
           opencode.enable = false;
         };
-        # Vendored from rebelot/kanagawa.nvim to avoid cross-platform IFD
-        base16Scheme = ./kanagawa-dragon.yaml;
+        # Fetched via builtins.fetchurl so Stylix can read the YAML at eval time without cross-platform IFD
+        base16Scheme = builtins.fetchurl {
+          url = "https://raw.githubusercontent.com/rebelot/kanagawa.nvim/master/extras/base16/kanagawa_dragon.yaml";
+          sha256 = "0zn2bw1ijijf2r8qfkf90rxjxz6nsinc3ckdymjvnchq338imwxd";
+        };
         image = pkgs.fetchurl {
           url = "https://gruvbox-wallpapers.pages.dev/wallpapers/minimalistic/gruv-understand.png";
           sha256 = "13hn21109vcwp55r18vwcccjqmslcmv5vqmw0vx75afnacjzq481";

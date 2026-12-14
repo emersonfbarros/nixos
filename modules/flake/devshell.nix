@@ -24,11 +24,11 @@
             name = "rebuild";
             help = "Rebuild and switch system configuration";
             command = ''
+              hostname=''${1:-$(hostname -s)}
               if [ "$(uname -s)" = "Darwin" ]; then
-                echo "=> Rebuilding macOS configuration via ~/.config/nix-work#pro"
-                nh darwin switch --update-input nixos "$HOME/.config/nix-work#pro"
+                echo "=> Rebuilding macOS configuration '$hostname'"
+                nh darwin switch ".#$hostname"
               else
-                hostname=''${1:-$(hostname)}
                 echo "=> Rebuilding NixOS system '$hostname'"
                 nh os switch ".#$hostname"
               fi

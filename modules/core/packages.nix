@@ -54,22 +54,28 @@ in
     };
 
   flake.modules.darwin.packages =
-    { pkgs, ... }:
+    {
+      config,
+      lib,
+      pkgs,
+      ...
+    }:
+    let
+      flakeRef = ''"$HOME/.dotfiles#${config.networking.hostName}"'';
+    in
     {
       environment.systemPackages = commonPackages pkgs ++ [ pkgs.neovim ];
 
-      # System-wide aliases for macOS (only Darwin-supported nh subcommands)
-      environment.shellAliases =
-        let
-          workRef = ''"$HOME/.config/nix-work#pro"'';
-        in
-        {
-          rebuild = "nh darwin switch --update-input nixos ${workRef}";
-          rebuild-build = "nh darwin build --update-input nixos ${workRef}";
-          rebuild-dry = "nh darwin switch --dry --update-input nixos ${workRef}";
-          rebuild-update = ''nix flake update --flake "$HOME/.dotfiles" && nh darwin switch --update ${workRef} && brew update && brew upgrade && brew upgrade --cask --greedy'';
-          nix-gc = "nh clean all --keep 5 --keep-since 7d && brew autoremove && brew cleanup --prune=all --scrub";
-          nix-search = "nh search";
-        };
+      # System-wide aliases for macOS (only Darwin-supported nh subcommands).
+      # Uses lib.mkDefault so standalone macOS hosts work plug-and-play while
+      # downstream overlays can redirect to their own flake target.
+      environment.shellAliases = {
+        rebuild = lib.mkDefault "nh darwin switch ${flakeRef}";
+        rebuild-build = lib.mkDefault "nh darwin build ${flakeRef}";
+        rebuild-dry = lib.mkDefault "nh darwin switch --dry ${flakeRef}";
+        rebuild-update = lib.mkDefault "nh darwin switch --update ${flakeRef} && brew update && brew upgrade && brew upgrade --cask --greedy";
+        nix-gc = lib.mkDefault "nh clean all --keep 5 --keep-since 7d && brew autoremove && brew cleanup --prune=all --scrub";
+        nix-search = lib.mkDefault "nh search";
+      };
     };
 }
