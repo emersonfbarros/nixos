@@ -38,7 +38,9 @@
 
       config = {
         home.packages = [
-          inputs.pi.packages.${system}.default
+          (inputs.pi.packages.${system}.default.override {
+            nodejs_22 = unstablePkgs.nodejs_24;
+          })
           selfPkgs.engram
           selfPkgs.cymbal
           selfPkgs.context-mode

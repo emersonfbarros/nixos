@@ -5,7 +5,6 @@
       programs.kitty = {
         enable = true;
         settings = {
-          font_family = ''"family='IosevkaTerm Nerd Font Mono'"'';
           bold_font = "auto";
           italic_font = "auto";
           bold_italic_font = "auto";
@@ -13,7 +12,6 @@
           allow_remote_control = "yes";
           enabled_layouts = "stack,tall";
           active_tab_font_style = "normal";
-          font_size = 12;
           inactive_tab_font_style = "normal";
           tab_bar_edge = "top";
           tab_bar_style = "custom";
