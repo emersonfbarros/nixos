@@ -84,7 +84,7 @@
             compactAfterTokensRatio = 0.5;
             debugLog = false;
             model = {
-              id = "deepseek-v4.1-flash";
+              id = "deepseek-v4.1-flash-fast";
               provider = "opencode";
               thinking = "low";
             };
