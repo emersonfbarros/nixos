@@ -2,7 +2,7 @@
   perSystem =
     { pkgs, ... }:
     let
-      version = "2.2.18";
+      version = "2.2.21";
     in
     {
       packages.context-mode = pkgs.stdenvNoCC.mkDerivation {
@@ -11,7 +11,7 @@
 
         src = pkgs.fetchurl {
           url = "https://registry.npmjs.org/context-mode/-/context-mode-${version}.tgz";
-          hash = "sha256-7ZfSO06Xek+UWmmW36sheI+Qjq2T0x5olp4m0v4OP14=";
+          hash = "sha256-KX0xX4cNL8L37m35/WQ+lhg1lByh3hrwj7rvXkOk6qk=";
         };
 
         sourceRoot = "package";

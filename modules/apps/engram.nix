@@ -2,23 +2,23 @@
   perSystem =
     { pkgs, ... }:
     let
-      version = "3.7.2";
+      version = "3.8.0";
       sources = {
         aarch64-darwin = {
           arch = "darwin_arm64";
-          sha256 = "f96e08db8f47ca49ebc034eba30e468db81eb56df98f9bf21a73366b510695e4";
+          sha256 = "2de91724207d8db7dbcc7aee17def5d601e13e47b08472f4cd4973047643dc15";
         };
         x86_64-darwin = {
           arch = "darwin_amd64";
-          sha256 = "d35623443a5d85e8f78338cda5d0bb73b2f7ec6217a57e4abb71904a3e0d6287";
+          sha256 = "071f251b347b9ae16f41f01be37571ebaa8d1edc8909a66114af79dbfc925d56";
         };
         x86_64-linux = {
           arch = "linux_amd64";
-          sha256 = "8db9d5db1c1574b8b830aac4ffbe86c024014aed6b9a3f0406ac3361a152cdf0";
+          sha256 = "e2150199005ebb5b8177eae293497f5e9e798891b31e1a10d1ac5c68e0a57738";
         };
         aarch64-linux = {
           arch = "linux_arm64";
-          sha256 = "cdbbcb68d3e842d3e52e27edccef55e6fe98ce3cdbc90cd79894323b029efb50";
+          sha256 = "adb1ddc2d89e02d15df55618f40f44cc1d919614ce9b06f0db2194afbff6230a";
         };
       };
       platform =
