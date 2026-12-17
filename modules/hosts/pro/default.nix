@@ -25,6 +25,7 @@ in
         imports = [
           config.flake.modules.homeManager.aggregated-core
           config.flake.modules.homeManager.aggregated-darwin-desktop
+          config.flake.modules.homeManager.tui-use
         ];
 
         home = {
