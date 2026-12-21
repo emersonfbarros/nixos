@@ -1,6 +1,11 @@
 {
   flake.modules.homeManager.kitty =
-    { lib, pkgs, ... }:
+    {
+      config,
+      lib,
+      pkgs,
+      ...
+    }:
     let
       kittySessionizer = pkgs.writeShellApplication {
         name = "kitty-sessionizer";
@@ -14,12 +19,24 @@
           sessions_dir="$HOME/.config/kitty/sessions"
           mkdir -p "$sessions_dir"
 
+          ls_json="$(kitten @ ls 2>/dev/null || printf '[]')"
+
           active_sessions="$(
-            kitten @ ls | jq -r '
+            printf '%s\n' "$ls_json" | jq -r '
               [.[].tabs[] | ([.windows[].session_name | select(. != "")] | unique)[]]
               | group_by(.)
-              | map("[active]\t\(.[0])\t(\(length) \(if length == 1 then "tab" else "tabs" end))")
+              | map("[active]\t\(.[0])\t(\(length) \(if length == 1 then "tab" else "tabs" end))\t")
               | .[]
+            ' 2>/dev/null || true
+          )"
+
+          unnamed_tabs="$(
+            printf '%s\n' "$ls_json" | jq -r '
+              .[].tabs[]
+              | select((.windows | length) > 0 and all(.windows[]; .session_name == ""))
+              | .id as $id
+              | (([.windows[] | select(.title != "sessions") | .title] | first) // .title | gsub("[\t\n\r]+"; " ") | if . == "" then "tab \($id)" else . end) as $title
+              | "[unnamed]\t\($title)\t(no session)\t\($id)"
             ' 2>/dev/null || true
           )"
 
@@ -33,16 +50,20 @@
               printf '%s\n' "$active_sessions"
             fi
 
+            if [[ -n "$unnamed_tabs" ]]; then
+              printf '%s\n' "$unnamed_tabs"
+            fi
+
             for f in "$sessions_dir"/*.kitty-session; do
               [[ -e "$f" ]] || continue
               name="$(basename "$f" .kitty-session)"
               if [[ $'\n'"$active_names"$'\n' != *$'\n'"$name"$'\n'* ]]; then
-                printf '[saved]\t%s\t\n' "$name"
+                printf '[saved]\t%s\t\t\n' "$name"
               fi
             done
 
             if [[ -d "$HOME/.dotfiles" ]]; then
-              printf '[dir]\t~/.dotfiles\t\n'
+              printf '[dir]\t~/.dotfiles\t\t\n'
             fi
 
             for d in "$HOME/Repos/personal" "$HOME/Repos/work" "$HOME/.config"; do
@@ -51,7 +72,7 @@
             if (( ''${#search_dirs[@]} > 0 )); then
               fd --exact-depth 1 --type d --color never --hidden . "''${search_dirs[@]}" \
                 | sed "s|^$HOME|~|" \
-                | awk '{ printf "[dir]\t%s\t\n", $0 }'
+                | awk '{ printf "[dir]\t%s\t\t\n", $0 }'
             fi
           }
 
@@ -61,7 +82,7 @@
 
           [[ -z "$selected" ]] && exit 0
 
-          IFS=$'\t' read -r kind target _ <<< "$selected"
+          IFS=$'\t' read -r kind target _ tab_id <<< "$selected"
 
           case "$kind" in
             "[active]" | "[saved]")
@@ -71,6 +92,9 @@
               else
                 kitten @ action "goto_session \"$target\""
               fi
+              ;;
+            "[unnamed]")
+              kitten @ focus-tab --match "id:$tab_id"
               ;;
             "[dir]")
               dir="''${target/#\~/$HOME}"
@@ -96,6 +120,7 @@
         settings = {
           allow_remote_control = "no";
           enabled_layouts = "tall,stack";
+          startup_session = "sessions/main.kitty-session";
 
           # Native top tab bar scoped to the active session
           tab_bar_edge = "top";
@@ -179,5 +204,13 @@
           "cmd+9" = "goto_tab 9";
         };
       };
+
+      home.activation.initKittyMainSession = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
+        session_file="${config.xdg.configHome}/kitty/sessions/main.kitty-session"
+        if [ ! -e "$session_file" ]; then
+          mkdir -p "$(dirname "$session_file")"
+          printf '# Default startup session\nlaunch\n' > "$session_file"
+        fi
+      '';
     };
 }
