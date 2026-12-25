@@ -3,7 +3,9 @@
     { pkgs, config, ... }:
     {
       home.packages = with pkgs; [
-        nodejs
+        bun
+        # Keep aligned with unstablePkgs.nodejs_24 in modules/apps/pi.nix to avoid /bin/node buildEnv collisions
+        nodejs_24
         python3
       ];
 

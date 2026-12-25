@@ -1,21 +1,46 @@
+{ self, ... }:
 {
-  flake.modules.homeManager.cli-tools = {
-    programs = {
-      fzf = {
-        enable = true;
-        enableZshIntegration = true;
+  flake.modules.homeManager.cli-tools =
+    { pkgs, ... }:
+    let
+      selfPkgs = self.packages.${pkgs.stdenv.hostPlatform.system};
+    in
+    {
+      programs = {
+        bat.enable = true;
+        btop.enable = true;
+        eza.enable = true;
+        fd.enable = true;
+
+        fzf = {
+          enable = true;
+          enableZshIntegration = true;
+        };
+
+        jq.enable = true;
+
+        nushell = {
+          enable = true;
+          loadSessionVariables = false;
+        };
+
+        ripgrep.enable = true;
+
+        zoxide = {
+          enable = true;
+          enableZshIntegration = true;
+        };
       };
 
-      zoxide = {
-        enable = true;
-        enableZshIntegration = true;
-      };
-
-      eza.enable = true;
-      bat.enable = true;
-      fd.enable = true;
-      ripgrep.enable = true;
-      jq.enable = true;
+      home.packages = with pkgs; [
+        gh
+        just
+        mise
+        rtk
+        uv
+        selfPkgs.context-mode
+        selfPkgs.cymbal
+        selfPkgs.engram
+      ];
     };
-  };
 }

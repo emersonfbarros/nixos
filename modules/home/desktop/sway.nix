@@ -10,6 +10,8 @@
         wl-clipboard
       ];
 
+      programs.zsh.profileExtra = ''[ "$(tty)" = "/dev/tty1" ] && exec sway'';
+
       wayland.windowManager.sway = {
         enable = true;
         checkConfig = true;

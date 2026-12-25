@@ -1,0 +1,9 @@
+{
+  flake.modules.darwin.fonts =
+    { pkgs, ... }:
+    {
+      fonts.packages = [
+        pkgs.nerd-fonts.iosevka-term
+      ];
+    };
+}

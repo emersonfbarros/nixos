@@ -58,9 +58,34 @@ in
           }
         )
       ];
+
+      hostTypeDarwin = types.submodule [
+        baseHostModule
+        (
+          { name, ... }:
+          {
+            system = lib.mkDefault "aarch64-darwin";
+            unstable = lib.mkDefault true;
+            modules = [
+              config.flake.modules.darwin.core
+              { networking.hostName = name; }
+              (config.flake.modules.darwin."host_${name}" or { })
+            ];
+            package = self.darwinConfigurations.${name}.system;
+          }
+        )
+      ];
     in
     {
-      nixosHosts = mkOption { type = types.attrsOf hostTypeNixos; };
+      nixosHosts = mkOption {
+        type = types.attrsOf hostTypeNixos;
+        default = { };
+      };
+
+      darwinHosts = mkOption {
+        type = types.attrsOf hostTypeDarwin;
+        default = { };
+      };
     };
 
   config = {
@@ -68,8 +93,7 @@ in
       nixosConfigurations =
         let
           mkHost =
-            hostname: hostConfig:
-
+            _hostname: hostConfig:
             hostConfig.nixpkgs.lib.nixosSystem {
               modules = hostConfig.modules ++ [
                 {
@@ -80,6 +104,21 @@ in
             };
         in
         lib.mapAttrs mkHost config.nixosHosts;
+
+      darwinConfigurations =
+        let
+          mkHost =
+            _hostname: hostConfig:
+            inputs.nix-darwin.lib.darwinSystem {
+              modules = hostConfig.modules ++ [
+                {
+                  nixpkgs.hostPlatform = hostConfig.system;
+                  nixpkgs.config.allowUnfree = true;
+                }
+              ];
+            };
+        in
+        lib.mapAttrs mkHost config.darwinHosts;
     };
   };
 }

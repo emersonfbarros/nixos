@@ -12,7 +12,7 @@
         homeDirectory = "/${
           if pkgs.stdenv.hostPlatform.isLinux then "home" else "Users"
         }/${config.home.username}";
-        stateVersion = "25.11";
+        stateVersion = lib.mkDefault "25.11";
       };
 
       # Let Home Manager install and manage itself

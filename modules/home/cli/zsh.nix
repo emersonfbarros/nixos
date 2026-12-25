@@ -175,8 +175,6 @@
             src = "${pkgs.zsh-fzf-tab}/share/fzf-tab";
           }
         ];
-
-        profileExtra = ''[ "$(tty)" = "/dev/tty1" ] && exec sway'';
       };
     };
 }
