@@ -37,7 +37,11 @@
       };
 
       config = {
-        home.sessionVariables.CYMBAL_NO_UPDATE_NOTIFIER = "1";
+        home.sessionVariables = {
+          CYMBAL_NO_UPDATE_NOTIFIER = "1";
+          PI_SKIP_VERSION_CHECK = "1";
+          PI_TELEMETRY = "0";
+        };
 
         home.packages = [
           (inputs.pi.packages.${system}.default.override {

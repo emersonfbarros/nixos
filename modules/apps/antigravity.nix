@@ -198,7 +198,10 @@
       );
     in
     {
-      home.sessionVariables.CYMBAL_NO_UPDATE_NOTIFIER = "1";
+      home.sessionVariables = {
+        CYMBAL_NO_UPDATE_NOTIFIER = "1";
+        AGY_CLI_DISABLE_AUTO_UPDATE = "true";
+      };
 
       # On Linux (regulus), install both the Antigravity 2.0 base app and CLI (agy).
       # On macOS (pro), install CLI (agy) via Nix; Antigravity.app is managed by Homebrew cask.
