@@ -37,6 +37,8 @@
       };
 
       config = {
+        home.sessionVariables.CYMBAL_NO_UPDATE_NOTIFIER = "1";
+
         home.packages = [
           (inputs.pi.packages.${system}.default.override {
             nodejs_22 = unstablePkgs.nodejs_24;
