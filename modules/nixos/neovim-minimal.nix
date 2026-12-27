@@ -102,12 +102,18 @@
             vim.g.maplocalleader = ' '
 
             vim.opt.number = true
+            vim.opt.relativenumber = true
             vim.opt.signcolumn = 'yes'
+            vim.opt.cursorline = true
             vim.opt.undofile = true
             vim.opt.ignorecase = true
             vim.opt.smartcase = true
-            vim.opt.winborder = 'rounded'
-            vim.opt.completeopt = { 'menu', 'menuone', 'noselect' }
+            vim.opt.inccommand = 'split'
+            vim.opt.winborder = 'simple'
+            vim.opt.scrolloff = 8
+            vim.opt.sidescrolloff = 8
+            vim.opt.smoothscroll = true
+            vim.opt.completeopt = { 'fuzzy', 'menu', 'menuone', 'noselect' }
 
             vim.schedule(function()
               vim.opt.clipboard = 'unnamedplus'
